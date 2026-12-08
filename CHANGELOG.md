@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.0
+
+- License changed to `LGPL-2.1-or-later WITH Simple-Library-Usage-exception`.
+
 ## 0.2.1
 
 Depends on toml-zig 0.3.0. `termcore.options` exposes toml-zig types, so a program that passes

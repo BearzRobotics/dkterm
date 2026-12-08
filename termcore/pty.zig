@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: LGPL-2.0-or-later
+// SPDX-License-Identifier: LGPL-2.1-or-later WITH Simple-Library-Usage-exception
 //! Pseudo-terminal plumbing without GLib: a new PTY, a child
 //! started with `fork`/`execve` on the slave side, `TIOCSWINSZ` for resize.
 //! The child gets the terminal as descriptors 0-2 and nothing else that this

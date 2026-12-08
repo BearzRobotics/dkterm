@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: LGPL-2.0-or-later
+// SPDX-License-Identifier: LGPL-2.1-or-later WITH Simple-Library-Usage-exception
 //! Optional TOML reader for the frontend-neutral terminal settings.
 //!
 //! The engine does not need it: a frontend can fill `Options` itself. It is

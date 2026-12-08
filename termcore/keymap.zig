@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: LGPL-2.0-or-later
+// SPDX-License-Identifier: LGPL-2.1-or-later WITH Simple-Library-Usage-exception
 //! Physical key mapping for the kitty keyboard protocol: Linux evdev codes to
 //! the W3C-style key names libghostty-vt wants. GTK reports the evdev code + 8;
 //! DKConsole reads evdev codes directly.
