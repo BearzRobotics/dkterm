@@ -9,7 +9,7 @@ It holds what does not depend on a window or a display:
 |---|---|
 | `termcore.pty` | spawn a program on a pseudo-terminal, resize it, read and write it |
 | `termcore.keymap` | Linux evdev codes, or GTK hardware keycodes, to libghostty-vt keys (libghostty-vt does the encoding) |
-| `termcore.schemes` | colour schemes (`campbell`, `one-half-dark`, `solarized-dark`, `solarized-light`) |
+| `termcore.schemes` | colour schemes (`linux`, `campbell`, `one-half-dark`, `solarized-dark`, `solarized-light`) |
 | `termcore.glue` | libghostty-vt colour and palette setup for a scheme |
 | `termcore.options` | optional: the frontend-neutral settings read from TOML with toml-zig |
 
@@ -74,7 +74,7 @@ if (pty.poll()) |exit| ... // .exited, .signaled or .unknown
 ignored and a missing or mistyped key keeps its default:
 
 ```toml
-color-scheme = "campbell"
+color-scheme = "linux"       # linux, campbell, one-half-dark, solarized-dark or solarized-light
 cursor-style = "block"       # block, bar or underline
 scrollback-lines = 10000     # at most 1,000,000
 osc52 = true

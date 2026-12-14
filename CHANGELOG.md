@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.0
+
+- New colour scheme `linux`, the Linux kernel console's VGA palette (background 000000, foreground
+  AAAAAA, red AA0000, white AAAAAA, bright white FFFFFF), and it is the new **default**:
+  `schemes.default_scheme` is `"linux"`, `Options.color_scheme` defaults to it, and an unknown or empty
+  scheme name now gives it. Campbell's colours read as grey, pink and cream on a plain console. Campbell
+  stays available by name (`color-scheme = "campbell"`); `schemes.names` now lists `linux` first.
+
 ## 0.3.0
 
 - License changed to `LGPL-2.1-or-later WITH Simple-Library-Usage-exception`.

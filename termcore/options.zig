@@ -6,7 +6,7 @@
 //! settings (fonts, opacity, tabs, padding, ...) are not read here.
 //!
 //! ```toml
-//! color-scheme = "campbell"
+//! color-scheme = "linux"       # also campbell, one-half-dark, solarized-dark, solarized-light
 //! cursor-style = "block"       # block, bar or underline
 //! scrollback-lines = 10000
 //! osc52 = true                 # let programs set the clipboard
@@ -99,7 +99,7 @@ fn expectOptions(want: Options, source: []const u8) !void {
 
 test "defaults for an empty file" {
     try expectOptions(.{
-        .color_scheme = "campbell",
+        .color_scheme = "linux",
         .cursor = .block,
         .scrollback_lines = 10_000,
         .osc52 = true,
