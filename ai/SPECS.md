@@ -95,7 +95,7 @@ DKTermCore is independently buildable and testable, neither consumer's source tr
 10. Repository structure (proposed)
 dktermcore/
 ├── ai/AGENTS.md
-├── SPEC.md
+├── ai/SPECS.md
 ├── README.md
 ├── LICENSE
 ├── build.zig
