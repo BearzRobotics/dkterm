@@ -13,6 +13,9 @@ It holds what does not depend on a window or a display:
 | `termcore.glue` | libghostty-vt colour and palette setup for a scheme |
 | `termcore.options` | optional: the frontend-neutral settings read from TOML with toml-zig |
 
+Manual pages, in `docs/manpages/`: `termcore.3.md` (every module and function), `termcore-options.5.md`
+(the settings keys) and `termcore-schemes.7.md` (the schemes and their colours).
+
 Terminal state and escape-sequence parsing come from libghostty-vt (Ghostty), which this package
 builds once and re-exports as the module `ghostty-vt`, so every consumer uses the same instance.
 
@@ -71,7 +74,9 @@ if (pty.poll()) |exit| ... // .exited, .signaled or .unknown
 ## Settings
 
 `termcore.options.Options.parse(gpa, toml_text, diag)` reads these top-level keys; anything else is
-ignored and a missing or mistyped key keeps its default:
+ignored and a missing or mistyped key keeps its default. `color-scheme` is not checked: a name that is
+no scheme gives `linux` when it is looked up (names ignore case). `cursor-style` ignores case and
+anything but `bar` or `underline` is `block`; `scrollback-lines` below 0 is 0:
 
 ```toml
 color-scheme = "linux"       # linux, campbell, one-half-dark, solarized-dark or solarized-light

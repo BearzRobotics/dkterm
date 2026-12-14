@@ -7,6 +7,9 @@
   `schemes.default_scheme` is `"linux"`, `Options.color_scheme` defaults to it, and an unknown or empty
   scheme name now gives it. Campbell's colours read as grey, pink and cream on a plain console. Campbell
   stays available by name (`color-scheme = "campbell"`); `schemes.names` now lists `linux` first.
+- Manual pages added in `docs/manpages/`: `termcore(3)`, `termcore-options(5)` and `termcore-schemes(7)`.
+  The README says where `Pty.terminate`, `Pty.resize`, `Outbox.clear` and the keymap and glue functions
+  are described; they were not documented before.
 
 ## 0.3.0
 
