@@ -53,6 +53,32 @@ A frontend may replace single colours (DKConsole's `foreground`, `background`, `
 
 The colours of the others are in `termcore/schemes.zig`, which the tests check for background, foreground and colours 1, 8 and 15.
 
+# SCHEMES OF YOUR OWN
+
+`termcore.schemefiles` (optional, like `options`; it needs toml-zig) reads schemes from TOML files, one per scheme, `NAME.toml`:
+
+```toml
+name = "my-scheme"      # optional: the file name without ".toml" is used if it is missing
+background = "#101010"
+foreground = "#d0d0d0"
+ansi = [                # exactly 16 colours: normal 0-7, then bright 8-15
+  "#000000", "#cc0000", "#00cc00", "#cccc00", "#0000cc", "#cc00cc", "#00cccc", "#cccccc",
+  "#555555", "#ff5555", "#55ff55", "#ffff55", "#5555ff", "#ff55ff", "#55ffff", "#ffffff",
+]
+```
+
+Colours are `#rrggbb` (the `#` is optional). A name has 1 to 48 letters, digits, `-` and `_`. A file larger than 4096 bytes, not valid TOML, or with a missing field, a bad colour or other than 16 colours is refused whole and logged; the other files still load.
+
+A `Catalog` holds the schemes read. `Catalog.scheme(name)` tries them first, then the built-in ones, so **a file named like a built-in replaces it**. Names compare without regard to case. A scheme loaded later replaces an earlier one of the same name, so load the lowest precedence first. `Catalog.loadStandard(io, user_dir)` reads, in this order:
+
+1. `/usr/share/dkterm/schemes/` (a distribution's)
+2. `/etc/dkterm/schemes/` (the administrator's)
+3. `user_dir`, which `schemefiles.userDir(buf, home, xdg_config_home)` gives as `$XDG_CONFIG_HOME/dkterm/schemes/`, or `~/.config/dkterm/schemes/` without it
+
+`Catalog.loadDir(io, dir)` reads any one directory (absolute path, `*.toml` regular files in name order; links and subdirectories are passed over; a missing directory is not an error), so a program can use its own places instead of or besides these.
+
+The library never reads `$HOME` or the environment: the caller passes them. A program that runs as root and must not read a user's files before the user logs in, or must read them with the user's rights, does not call `loadStandard` with the user's directory. It reads each file itself and passes the bytes to `Catalog.addSource`.
+
 # COMPATIBILITY
 
 Before 0.4.0 the default, and the scheme an unknown name gave, was `campbell`. A frontend that relied on the default now gets `linux`; `color-scheme = "campbell"` restores the old look.

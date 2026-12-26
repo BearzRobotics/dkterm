@@ -9,6 +9,7 @@ It holds what does not depend on a window or a display:
 |---|---|
 | `termcore.pty` | spawn a program on a pseudo-terminal, resize it, read and write it |
 | `termcore.keymap` | Linux evdev codes, or GTK hardware keycodes, to libghostty-vt keys (libghostty-vt does the encoding) |
+| `termcore.schemefiles` | optional: schemes of your own from TOML files (`/usr/share`, `/etc` and `~/.config` `/dkterm/schemes/`); needs toml-zig |
 | `termcore.schemes` | colour schemes (`linux`, `campbell`, `one-half-dark`, `solarized-dark`, `solarized-light` and 11 more; see `termcore-schemes(7)`) |
 | `termcore.glue` | libghostty-vt colour and palette setup for a scheme |
 | `termcore.options` | optional: the frontend-neutral settings read from TOML with toml-zig |

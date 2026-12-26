@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- `termcore.schemefiles`: colour schemes of your own, read from TOML files (`name`, `background`,
+  `foreground`, and `ansi` with 16 colours). `Catalog` looks a name up in them before the built-in
+  schemes, so a file can replace a built-in one. `Catalog.loadStandard` reads `/usr/share/dkterm/schemes/`,
+  `/etc/dkterm/schemes/` and the user's `~/.config/dkterm/schemes/` (or `$XDG_CONFIG_HOME`), later ones
+  winning; `loadDir` reads any directory, and `addSource` takes a file's bytes, for a program that must read
+  a user's files with the user's rights. The library never reads `$HOME` itself. Files are limited to 4096
+  bytes and a bad one is refused whole.
+
 - Eleven more colour schemes, moved here from dkde-term so that it and DKConsole offer the same list:
   `tango-dark`, `tango-light`, `breeze`, `xterm`, `one-half-light`, `dracula`, `gruvbox-dark`, `nord`,
   `monokai`, `tomorrow-night` and `catppuccin-mocha`. `schemes.names` lists them after the five that
