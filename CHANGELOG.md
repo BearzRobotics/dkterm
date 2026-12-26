@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.5.0
 
 - `termcore.schemefiles`: colour schemes of your own, read from TOML files (`name`, `background`,
   `foreground`, and `ansi` with 16 colours). `Catalog` looks a name up in them before the built-in
