@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Eleven more colour schemes, moved here from dkde-term so that it and DKConsole offer the same list:
+  `tango-dark`, `tango-light`, `breeze`, `xterm`, `one-half-light`, `dracula`, `gruvbox-dark`, `nord`,
+  `monokai`, `tomorrow-night` and `catppuccin-mocha`. `schemes.names` lists them after the five that
+  were there. A frontend that adds its own copies of these should drop them.
+
 ## 0.4.0
 
 - New colour scheme `linux`, the Linux kernel console's VGA palette (background 000000, foreground

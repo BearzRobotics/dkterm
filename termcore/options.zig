@@ -6,7 +6,7 @@
 //! settings (fonts, opacity, tabs, padding, ...) are not read here.
 //!
 //! ```toml
-//! color-scheme = "linux"       # also campbell, one-half-dark, solarized-dark, solarized-light
+//! color-scheme = "linux"       # also campbell, one-half-dark, ... (see termcore-schemes(7))
 //! cursor-style = "block"       # block, bar or underline
 //! scrollback-lines = 10000
 //! osc52 = true                 # let programs set the clipboard

@@ -9,7 +9,7 @@ It holds what does not depend on a window or a display:
 |---|---|
 | `termcore.pty` | spawn a program on a pseudo-terminal, resize it, read and write it |
 | `termcore.keymap` | Linux evdev codes, or GTK hardware keycodes, to libghostty-vt keys (libghostty-vt does the encoding) |
-| `termcore.schemes` | colour schemes (`linux`, `campbell`, `one-half-dark`, `solarized-dark`, `solarized-light`) |
+| `termcore.schemes` | colour schemes (`linux`, `campbell`, `one-half-dark`, `solarized-dark`, `solarized-light` and 11 more; see `termcore-schemes(7)`) |
 | `termcore.glue` | libghostty-vt colour and palette setup for a scheme |
 | `termcore.options` | optional: the frontend-neutral settings read from TOML with toml-zig |
 
@@ -79,7 +79,7 @@ no scheme gives `linux` when it is looked up (names ignore case). `cursor-style`
 anything but `bar` or `underline` is `block`; `scrollback-lines` below 0 is 0:
 
 ```toml
-color-scheme = "linux"       # linux, campbell, one-half-dark, solarized-dark or solarized-light
+color-scheme = "linux"       # linux, campbell, ... (termcore-schemes(7) lists all 16)
 cursor-style = "block"       # block, bar or underline
 scrollback-lines = 10000     # at most 1,000,000
 osc52 = true
